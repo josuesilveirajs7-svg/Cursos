@@ -2584,7 +2584,15 @@ const AULAS = {
     <li><b>GPS</b> (Sistema de Posicionamento Global): satélites que permitem ao receptor (o celular) calcular sua posição.</li>
     <li><b>Sensoriamento remoto</b>: obtenção de informações por satélites, aviões ou drones — é assim que o INPE monitora o desmatamento.</li>
     <li><b>SIG</b> (Sistemas de Informação Geográfica): softwares que cruzam mapas com bancos de dados (população, renda, estoques, rotas), base de qualquer análise espacial de dados.</li>
-  </ul>`,
+  </ul>
+<h3>6. Na prática: rota, escala e erro</h3>
+<table class="dados"><thead><tr><th>Situação</th><th>Escala que serve</th><th>Por quê</th></tr></thead><tbody><tr><td>Achar uma rua em Fortaleza</td><td>1:5.000</td><td>Mostra quadras e nomes</td></tr><tr><td>Planejar entrega entre bairros</td><td>1:50.000</td><td>Mostra avenidas e distâncias</td></tr><tr><td>Comparar estados</td><td>1:5.000.000</td><td>Mostra contornos, sem ruas</td></tr></tbody></table>
+<p><b>Exercício resolvido.</b> Num mapa de escala 1:50.000, dois bairros estão a 14 cm. 14 × 50.000 = 700.000 cm. Corte cinco zeros para passar a quilômetros: <b>7 km</b>. Mas isso é em linha reta. Na rua, o caminho costuma ser de 20% a 40% maior, e é por isso que aplicativos calculam pela rede de ruas, não pela distância no mapa.</p>
+<p><b>E a área?</b> A conta é ao quadrado. Em 1:50.000, 1 cm vale 0,5 km, então 1 cm² vale 0,5 × 0,5 = <b>0,25 km²</b>, e não 0,5. É o erro mais comum em prova.</p>
+<table class="dados"><thead><tr><th>Converter coordenada</th><th>Conta</th></tr></thead><tbody><tr><td>3°43' para decimal</td><td>3 + 43 ÷ 60 = 3,717</td></tr><tr><td>Sul e Oeste</td><td>Recebem sinal negativo: Fortaleza fica perto de −3,72; −38,53</td></tr></tbody></table>
+<p>É nesse formato, com sinal, que o Google Maps e as planilhas trabalham. Trocar o sinal ou a ordem joga o ponto em outro continente.</p>
+<div class="box box-debate"><span class="rot">Mapa é neutro?</span><p>Não. Pôr o norte em cima, a Europa no centro ou usar Mercator são escolhas. Em 2024 e 2025, o IBGE lançou mapas-múndi com o <b>Brasil no centro</b> e com o <b>sul para cima</b>. Os dois estão corretos: só tornam visível uma escolha que os outros mapas escondem.</p></div>
+`,
   dados:[
     ['Linha do Equador no Brasil','Passa por AP, RR, AM e PA (Macapá é cortada por ela)','IBGE'],
     ['Trópico de Capricórnio no Brasil','Passa por MS, PR e SP','IBGE'],
@@ -2640,7 +2648,14 @@ const AULAS = {
   <h3>3. Mudanças recentes</h3>
   <p>Em 2008, uma lei reduziu os fusos: o Acre passou a −4 e o Pará foi unificado em −3. A mudança no Acre foi impopular (o Sol nascia muito cedo); num referendo em 2010, a população votou pela volta do horário antigo, restabelecido em 2013.</p>
   <h3>4. O horário de verão</h3>
-  <p>O horário de verão adiantava os relógios em 1 hora em parte do país para aproveitar a luz natural do fim da tarde e reduzir o pico de consumo de energia. Ele só faz sentido longe do Equador, onde a duração do dia varia mais entre as estações. Em <b>2019</b> foi extinto por decreto, com o argumento de que o pico de consumo havia se deslocado para a tarde (ar-condicionado) e a economia de energia tornara-se pequena. Sua volta é rediscutida de tempos em tempos, especialmente em anos de crise hídrica.</p>`,
+  <p>O horário de verão adiantava os relógios em 1 hora em parte do país para aproveitar a luz natural do fim da tarde e reduzir o pico de consumo de energia. Ele só faz sentido longe do Equador, onde a duração do dia varia mais entre as estações. Em <b>2019</b> foi extinto por decreto, com o argumento de que o pico de consumo havia se deslocado para a tarde (ar-condicionado) e a economia de energia tornara-se pequena. Sua volta é rediscutida de tempos em tempos, especialmente em anos de crise hídrica.</p>
+<h3>5. Problemas resolvidos</h3>
+<ol><li><b>Reunião.</b> São 9h em Fortaleza (UTC −3). Que horas são em Rio Branco (UTC −5)? Diferença de 2 horas para oeste: <b>7h</b>.</li><li><b>Voo.</b> Saída de Fortaleza às 22h, 7 horas de voo até Lisboa (UTC 0 no inverno deles). Chegada às 5h de Fortaleza, ou <b>8h</b> em Lisboa.</li><li><b>Longitude.</b> Um lugar está a 60° O. 60 ÷ 15 = 4: hora teórica <b>UTC −4</b>.</li></ol>
+<p><b>Hora legal não é hora do Sol.</b> Fortaleza está a 38,5° O, e o centro do fuso UTC −3 está a 45° O. Por isso, aqui o Sol nasce e se põe cedo no relógio, cerca de 26 minutos antes do que "deveria": 6,5° × 4 minutos por grau.</p>
+<h3>O horário de verão vai voltar?</h3>
+<p>O assunto volta todo ano. Em <b>setembro de 2026</b>, o Ministério de Minas e Energia informou que <b>não haverá</b> horário de verão em 2026/2027, porque os estudos do Operador Nacional do Sistema não recomendaram a medida.</p>
+<div class="box box-debate"><span class="rot">Por que a vantagem sumiu?</span><p>Antes, o pico de consumo era no começo da noite, com chuveiro e lâmpada, e uma hora de Sol ajudava. Hoje o consumo sobe à tarde, por causa do ar-condicionado. E a energia solar criou outro problema: sobra de dia e falta rápido quando o Sol se põe. Adiantar o relógio quase não resolve isso.</p></div>
+`,
   dados:[
     ['Graus por hora de rotação','15°','—'],
     ['Fusos oficiais do Brasil','4 (UTC −2 a −5)','Lei 12.876/2013'],
@@ -2664,6 +2679,7 @@ const AULAS = {
     'O horário de verão foi extinto em 2019.'
   ],
   links:[
+    {"tipo": "site", "nome": "Horário de verão não volta em 2026 — Jornal do Brasil", "url": "https://www.jb.com.br/editorias/2026/10/05/horario-de-verao-2026.html", "desc": "A decisão do governo e os motivos."},
     {tipo:'yt', nome:'Fusos horários brasileiros: entendendo os 4 fusos — Prof. Rafael Barreto', url:'https://youtube.com/watch?v=N5QjzEPh3q8', desc:'Da série "Geografia do Brasil".'},
     {tipo:'yt', nome:'Fusos horários: o que é? Como calcular? — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=MnCnEYfTIcg', desc:'Cálculo de fusos com exemplos.'},
     {tipo:'site', nome:'Observatório Nacional — Hora Legal Brasileira', url:'https://www.gov.br/observatorio', desc:'Órgão responsável pela hora oficial do Brasil.'}
@@ -2697,14 +2713,20 @@ const AULAS = {
   <h3>5. A "Amazônia Azul"</h3>
   <p>Pela Convenção da ONU sobre o Direito do Mar, o país tem soberania sobre o <b>mar territorial</b> (12 milhas náuticas) e direitos econômicos exclusivos sobre a <b>Zona Econômica Exclusiva</b> (200 milhas), além da plataforma continental estendida que o Brasil reivindica. Esse espaço marítimo, chamado pela Marinha de <b>Amazônia Azul</b>, tem cerca de <b>5,7 milhões de km²</b> e abriga o petróleo do pré-sal, a pesca e rotas comerciais.</p>
   <h3>6. Divisão político-administrativa</h3>
-  <p>O Brasil é uma federação com <b>26 estados</b> e o <b>Distrito Federal</b>, e cerca de <b>5.570 municípios</b>. O maior estado é o Amazonas; o menor, Sergipe.</p>`,
+  <p>O Brasil é uma federação com <b>26 estados</b> e o <b>Distrito Federal</b>, e cerca de <b>5.571 municípios</b>. O maior estado é o Amazonas; o menor, Sergipe.</p>
+<h3>7. O mapa ainda muda</h3>
+<table class="dados"><thead><tr><th>Data</th><th>Mudança</th></tr></thead><tbody><tr><td>1º de janeiro de 2025</td><td>Instalado <b>Boa Esperança do Norte</b> (MT), o município mais novo do país, com cerca de 5.800 moradores</td></tr><tr><td>26 de março de 2025</td><td>A ONU reconhece mais <b>360 mil km²</b> de plataforma continental na Margem Equatorial, do Amapá ao Rio Grande do Norte, área parecida com a da Alemanha</td></tr></tbody></table>
+<p><b>Por que se lê 5.569, 5.570 e 5.571?</b> São 5.569 municípios de verdade. Para as estatísticas, o IBGE soma o Distrito Federal e Fernando de Noronha, e chega a <b>5.571</b>. O número antigo, 5.570, é anterior a 2025.</p>
+<table class="dados"><thead><tr><th>Faixa do mar</th><th>Até onde vai</th><th>O que o Brasil pode</th></tr></thead><tbody><tr><td>Mar territorial</td><td>12 milhas</td><td>Soberania quase total, inclusive no espaço aéreo</td></tr><tr><td>Zona contígua</td><td>24 milhas</td><td>Fiscalizar alfândega, imigração e saúde</td></tr><tr><td>Zona Econômica Exclusiva</td><td>200 milhas</td><td>Explorar pesca, petróleo e energia; navios estrangeiros passam livremente</td></tr><tr><td>Plataforma estendida</td><td>Além das 200, se a ONU reconhecer</td><td>Explorar só o <b>solo e o subsolo</b>, não a água</td></tr></tbody></table>
+<div class="box box-debate"><span class="rot">Amazônia Azul e petróleo</span><p>O reconhecimento de 2025 coincide com a disputa sobre petróleo na Margem Equatorial. Quem é a favor fala em renda para estados pobres e em segurança energética. Quem é contra aponta o risco para corais e manguezais e a contradição com as metas do clima. São duas discussões diferentes: ter direito sobre a área e decidir explorá-la.</p></div>
+`,
   dados:[
     ['Área','≈ 8,5 milhões km² (5º do mundo)','IBGE'],
     ['Parcela da América do Sul','≈ 47%','IBGE'],
     ['Países vizinhos','10 (todos da AS, menos Chile e Equador)','IBGE'],
     ['Fronteira terrestre','≈ 17 mil km','IBGE'],
     ['Amazônia Azul','≈ 5,7 milhões km²','Marinha do Brasil'],
-    ['Municípios','≈ 5.570','IBGE']
+    ['Municípios','≈ 5.571','IBGE']
   ],
   conceitos:[
     ['País continental','País de enormes dimensões territoriais.'],
@@ -2722,12 +2744,14 @@ const AULAS = {
     'Extremos: Caburaí (N), Chuí (S), Ponta do Seixas (L), Serra do Divisor (O).',
     'Fronteira com 10 países; litoral de cerca de 7.400 km.',
     'Amazônia Azul: cerca de 5,7 milhões de km² de espaço marítimo.',
-    '26 estados, DF e cerca de 5.570 municípios.'
+    '26 estados, DF e cerca de 5.571 municípios.'
   ],
   links:[
+    {"tipo": "yt", "nome": "Fronteiras marítimas do Brasil e Amazônia Azul — aula", "url": "https://www.youtube.com/watch?v=tF-eIl8yKi8", "desc": "Mar territorial, ZEE e plataforma."},
+    {"tipo": "site", "nome": "ONU reconhece ampliação de 360 mil km² — Marinha do Brasil", "url": "https://www.marinha.mil.br/secirm/pt-br/node/788", "desc": "Nota oficial de março de 2025."},
+    {"tipo": "site", "nome": "Um país com quase seis mil municípios — IBGE Educa", "url": "https://educa.ibge.gov.br/jovens/materias-especiais/22754-um-pais-com-quase-seis-mil-municipios.html", "desc": "Como se conta e o que muda."},
     {tipo:'yt', nome:'Geografia — revisão: espaço territorial do Brasil, posição, fusos e divisão regional', url:'https://www.youtube.com/watch?v=jtCph5_7Upk', desc:'Revisão da unidade sobre o território.'},
     {tipo:'site', nome:'IBGE — Áreas territoriais', url:'https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial.html', desc:'Dados oficiais de área de estados e municípios.'},
-    {tipo:'busca', nome:'Amazônia Azul — Marinha do Brasil', url:'https://www.youtube.com/results?search_query=Amaz%C3%B4nia+Azul+Marinha+do+Brasil', desc:'Vídeos sobre o espaço marítimo brasileiro.'}
   ]
 },
 
@@ -2757,7 +2781,14 @@ const AULAS = {
     <li><b>1981</b>: Rondônia vira estado.</li>
     <li><b>1988</b>: a Constituição cria o <b>Tocantins</b> (do norte de Goiás), transforma Amapá e Roraima em estados e incorpora Fernando de Noronha a Pernambuco.</li>
   </ul>
-  <p>Hoje existem propostas de novos estados (como a divisão do Pará em Carajás e Tapajós, rejeitada em plebiscito em 2011), que esbarram em custos e em interesses políticos.</p>`,
+  <p>Hoje existem propostas de novos estados (como a divisão do Pará em Carajás e Tapajós, rejeitada em plebiscito em 2011), que esbarram em custos e em interesses políticos.</p>
+<h3>4. Aqui do lado: Ceará × Piauí</h3>
+<p>Nem toda fronteira está resolvida. O Piauí reivindica no Supremo cerca de <b>2,8 mil km²</b> na <b>Serra da Ibiapaba</b>, área que toca <b>13 municípios</b> hoje administrados pelo Ceará.</p>
+<table class="dados"><thead><tr><th>Data</th><th>O que aconteceu</th></tr></thead><tbody><tr><td>1880</td><td>Decreto imperial troca territórios: o Piauí fica com o litoral de Amarração (hoje Luís Correia) e o Ceará com a região de Crateús</td></tr><tr><td>2011</td><td>O Piauí entra com a <b>ACO 1.831</b> no STF</td></tr><tr><td>28 de junho de 2024</td><td>O Exército entrega o laudo da perícia, com cinco soluções possíveis</td></tr><tr><td>Dezembro de 2026</td><td>Processo segue <b>sem data de julgamento</b>; relatora: ministra Cármen Lúcia</td></tr></tbody></table>
+<table class="dados"><thead><tr><th>Argumento do Piauí</th><th>Argumento do Ceará</th></tr></thead><tbody><tr><td>Os documentos indicariam o divisor de águas ou outra linha a leste</td><td>Mapas históricos põem a divisa no pé ocidental da serra</td></tr><tr><td>O Ceará teria avançado sobre a área</td><td>A população se reconhece cearense e usa escola, posto e serviços do estado</td></tr></tbody></table>
+<p>O governo do Ceará lê o laudo do Exército como favorável a ele; o Piauí discorda. Quem decide é o STF.</p>
+<div class="box box-debate"><span class="rot">O que define uma fronteira?</span><p>Repare que os três critérios da aula reaparecem aqui: a <b>natureza</b> (divisor de águas), o <b>documento</b> (tratados e decretos) e a <b>posse</b> (o velho uti possidetis). Quando apontam para lados diferentes, a disputa nasce.</p></div>
+`,
   linhaTempo:[
     ['1494','Tratado de Tordesilhas.'],
     ['1750 / 1777','Tratados de Madri e Santo Ildefonso.'],
@@ -2788,9 +2819,11 @@ const AULAS = {
     'Territórios federais (1943), Brasília (1960), MS (1977) e TO (1988) mudaram o mapa interno.'
   ],
   links:[
+    {"tipo": "yt", "nome": "Rio Branco e a questão do Acre", "url": "https://www.youtube.com/watch?v=gvLxB0xHReU", "desc": "A negociação com a Bolívia."},
+    {"tipo": "yt", "nome": "Bolívia, Brasil e Acre: Tratado de Petrópolis", "url": "https://www.youtube.com/watch?v=oM5z-BNPIL0", "desc": "O que cada país ganhou."},
+    {"tipo": "site", "nome": "Litígio Ceará × Piauí — Procuradoria-Geral do Estado do Ceará", "url": "https://www.pge.ce.gov.br/acao-civel-originaria-1-831-litigio-de-terras-entre-os-estados-do-ceara-e-do-piaui/", "desc": "A versão do Ceará, com notas técnicas."},
+    {"tipo": "site", "nome": "Disputa segue sem avanço no STF — Portal O Dia, PI (dez. 2026)", "url": "https://portalodia.com/noticias/politica/quase-900-dias-apos-laudo-do-exercito-disputa-territorial-entre-piaui-e-ceara-segue-sem-avanco-no-stf-600003899.html", "desc": "Situação atual, vista do Piauí."},
     {tipo:'yt', nome:'O Tratado de Madri de 1750', url:'https://www.youtube.com/watch?v=-H928pJPwyQ', desc:'O tratado que substituiu Tordesilhas.'},
-    {tipo:'busca', nome:'Barão do Rio Branco e as fronteiras do Brasil', url:'https://www.youtube.com/results?search_query=Bar%C3%A3o+do+Rio+Branco+fronteiras+do+Brasil', desc:'A diplomacia das fronteiras.'},
-    {tipo:'busca', nome:'Questão do Acre e Tratado de Petrópolis', url:'https://www.youtube.com/results?search_query=Quest%C3%A3o+do+Acre+Tratado+de+Petr%C3%B3polis+aula', desc:'A incorporação do Acre.'}
   ]
 },
 
@@ -2818,7 +2851,14 @@ const AULAS = {
   <ul>
     <li><b>Amazônia Legal</b> (1953/1966): nove estados (AC, AP, AM, PA, RO, RR, TO, MT e parte do MA), cerca de 59% do território, para planejamento e incentivos.</li>
     <li><b>Semiárido</b>: delimitado pelo governo federal (SUDENE) com critérios de chuva e aridez; inclui mais de mil municípios do Nordeste e do norte de Minas, e recebe políticas específicas (aula 9).</li>
-  </ul>`,
+  </ul>
+<h3>7. Aprofundando: a mesma cidade em sete regiões</h3>
+<p>Pegue <b>Crateús</b>, no Ceará, e veja como a resposta muda com o critério:</p>
+<table class="dados"><thead><tr><th>Critério</th><th>Onde Crateús fica</th></tr></thead><tbody><tr><td>IBGE, grandes regiões</td><td>Nordeste</td></tr><tr><td>Geiger</td><td>Complexo do Nordeste</td></tr><tr><td>Milton Santos</td><td>Nordeste</td></tr><tr><td>Sub-região (natureza)</td><td>Sertão</td></tr><tr><td>Política de seca</td><td>Semiárido</td></tr><tr><td>Planejamento estadual</td><td>Sertão dos Crateús</td></tr></tbody></table>
+<p><b>Uma região também é uma ideia.</b> O "Nordeste" quase não aparece nos mapas antes do século XX: falava-se em "Norte". O historiador <b>Durval Muniz de Albuquerque Júnior</b>, em <i>A invenção do Nordeste</i>, mostra como a seca, a política de socorro, a literatura e o cinema criaram a imagem de uma região única, seca e sofrida, que esconde capitais, indústrias, litoral e serras.</p>
+<table class="dados"><thead><tr><th>Recorte</th><th>Quem usa</th><th>Para quê</th></tr></thead><tbody><tr><td>Área da SUDENE</td><td>Governo federal</td><td>Incentivos e fundos de desenvolvimento</td></tr><tr><td>Semiárido (1.477 municípios)</td><td>Bancos e ministérios</td><td>Crédito mais barato e prazos especiais</td></tr><tr><td>Regiões de saúde</td><td>SUS</td><td>Definir qual hospital atende cada cidade</td></tr></tbody></table>
+<div class="box box-debate"><span class="rot">Estar ou não no mapa vale dinheiro</span><p>Na última revisão do Semiárido, 50 municípios não atingiram nenhum critério e recorreram para não sair. Se a região fosse só uma descrição da natureza, ninguém brigaria. Ela é também uma chave para recursos públicos.</p></div>
+`,
   dados:[
     ['Regiões oficiais do IBGE','5','IBGE'],
     ['Amazônia Legal','9 estados, ≈ 59% do território','SUDAM/IBGE'],
@@ -2844,6 +2884,7 @@ const AULAS = {
     'IBGE 2017: regiões imediatas e intermediárias.'
   ],
   links:[
+    {"tipo": "site", "nome": "Semiárido brasileiro — IBGE", "url": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/redes-geograficas/15974-semiarido-brasileiro.html", "desc": "Critérios, mapa e histórico das revisões."},
     {tipo:'yt', nome:'Regiões geoeconômicas', url:'https://www.youtube.com/watch?v=DeeiSb9a84k', desc:'Os complexos regionais de Pedro Geiger.'},
     {tipo:'yt', nome:'Conceitos geográficos: região — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=cW0tS_JAbs0', desc:'O conceito de região e de regionalização.'},
     {tipo:'site', nome:'IBGE — Divisão regional do Brasil', url:'https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional.html', desc:'Mapas oficiais das regionalizações.'}
@@ -2859,7 +2900,7 @@ const AULAS = {
   <p>O Brasil está no <b>centro da Placa Sul-Americana</b>, longe das bordas onde as placas se chocam (como na Cordilheira dos Andes). Por isso:</p>
   <ul>
     <li>Não tem <b>dobramentos modernos</b> (grandes cordilheiras recentes) nem vulcões ativos.</li>
-    <li>Tem apenas <b>tremores fracos</b>, ligados a acomodações internas da placa. O maior registrado no país teve magnitude em torno de 6, em 1955, em Mato Grosso; em 1986, um tremor de magnitude 5,1 atingiu João Câmara (RN).</li>
+    <li>Tem apenas <b>tremores fracos</b>, ligados a acomodações internas da placa. O mais forte da história do país foi o de <b>20 de janeiro de 2024</b>, na divisa entre Acre e Amazonas, com magnitude de 6,5 a 6,6, mas a mais de 600 km de profundidade, sem danos; o mais forte entre os rasos foi o de 1955, em Mato Grosso (6,2); em 1986, um tremor de magnitude 5,1 atingiu João Câmara (RN).</li>
   </ul>
   <h3>2. Escudos cristalinos e bacias sedimentares</h3>
   <table class="dados">
@@ -2877,7 +2918,14 @@ const AULAS = {
     <li><b>Petróleo e gás</b>: bacias marinhas de Campos e Santos, incluindo o <b>pré-sal</b>, abaixo de uma espessa camada de sal, a mais de 5 mil metros de profundidade.</li>
   </ul>
   <h3>4. Os custos da mineração</h3>
-  <p>Dois desastres com barragens de rejeitos marcaram o país: em <b>Mariana</b> (MG, 2015), o rompimento da barragem de Fundão (Samarco/Vale/BHP) matou 19 pessoas e levou lama tóxica pelo Rio Doce até o mar; em <b>Brumadinho</b> (MG, 2019), o rompimento da barragem da Vale no Córrego do Feijão matou 272 pessoas. Depois disso, barragens do tipo "a montante" foram proibidas. Na Amazônia, o <b>garimpo ilegal</b> contamina rios com mercúrio e ameaça povos indígenas (aula 32).</p>`,
+  <p>Dois desastres com barragens de rejeitos marcaram o país: em <b>Mariana</b> (MG, 2015), o rompimento da barragem de Fundão (Samarco/Vale/BHP) matou 19 pessoas e levou lama tóxica pelo Rio Doce até o mar; em <b>Brumadinho</b> (MG, 2019), o rompimento da barragem da Vale no Córrego do Feijão matou 272 pessoas. Depois disso, barragens do tipo "a montante" foram proibidas. Na Amazônia, o <b>garimpo ilegal</b> contamina rios com mercúrio e ameaça povos indígenas (aula 32).</p>
+<h3>5. Aprofundando: por que o Acre treme sem estragos</h3>
+<p>A Placa de Nazca mergulha sob a América do Sul e continua descendo por baixo do Acre. Lá embaixo, a mais de 600 km, ela se rompe. O tremor é enorme, mas a energia se perde no caminho. Já um tremor pequeno e <b>raso</b>, como os do Nordeste, pode rachar paredes. Magnitude sozinha não diz o estrago; <b>profundidade</b> e tipo de solo contam tanto quanto.</p>
+<table class="dados"><thead><tr><th>Tremor</th><th>Magnitude</th><th>Profundidade</th><th>Efeito</th></tr></thead><tbody><tr><td>Acre/Amazonas (2024)</td><td>6,5 a 6,6</td><td>Mais de 600 km</td><td>Nenhum dano</td></tr><tr><td>Serra do Tombador, MT (1955)</td><td>6,2</td><td>Raso</td><td>Área quase sem moradores</td></tr><tr><td>João Câmara, RN (1986)</td><td>5,1</td><td>Raso</td><td>Milhares de casas danificadas</td></tr></tbody></table>
+<h3>6. Mariana e Brumadinho: quem respondeu?</h3>
+<table class="dados"><thead><tr><th>Data</th><th>Decisão</th></tr></thead><tbody><tr><td>Outubro de 2024</td><td>Acordo de <b>R$ 170 bilhões</b> por Mariana, homologado pelo STF; parte desse valor já havia sido gasta</td></tr><tr><td>Novembro de 2025</td><td>Tribunal de Londres declara a mineradora BHP responsável pelo rompimento</td></tr><tr><td>2026</td><td>Tribunal federal em Minas condena a Samarco e três ex-gerentes, segundo a imprensa</td></tr><tr><td>2027</td><td>Previsão de julgamento, em Londres, do valor das indenizações</td></tr></tbody></table>
+<div class="box box-debate"><span class="rot">Acidente ou crime?</span><p>A palavra escolhida diz muito. "Acidente" sugere acaso. A sentença inglesa concluiu que aumentar a altura da barragem, mesmo com sinais de risco, foi causa direta do colapso. Por isso atingidos e muitos pesquisadores falam em desastre-crime.</p></div>
+`,
   dados:[
     ['Escudos cristalinos','≈ 36% do território','IBGE'],
     ['Bacias sedimentares','≈ 64% do território','IBGE'],
@@ -2903,9 +2951,11 @@ const AULAS = {
     'Mariana (2015) e Brumadinho (2019) mostraram os riscos da mineração.'
   ],
   links:[
+    {"tipo": "yt", "nome": "Recomeço Brumadinho — documentário", "url": "https://www.youtube.com/watch?v=Ng2UyilVAt0", "desc": "A vida dos atingidos depois da lama."},
+    {"tipo": "site", "nome": "Maior tremor da história do país — Diário do Nordeste (jan. 2024)", "url": "https://diariodonordeste.verdesmares.com.br/ultima-hora/pais/maior-tremor-de-terra-da-historia-do-pais-e-registrado-na-amazonia-1.3469659", "desc": "Magnitude, local e profundidade."},
+    {"tipo": "site", "nome": "Reino Unido conclui que BHP é responsável por Mariana — Conjur", "url": "https://www.conjur.com.br/2025-nov-14/justica-do-reino-unido-conclui-que-bhp-e-responsavel-pelo-desastre-de-mariana/", "desc": "A decisão e as críticas a ela."},
     {tipo:'yt', nome:'Geologia — Relevo brasileiro (Aroldo de Azevedo, Ab\'Sáber, Ross)', url:'https://www.youtube.com/watch?v=9M75fhmdA6o', desc:'Base geológica e classificação do relevo.'},
     {tipo:'site', nome:'Serviço Geológico do Brasil (SGB/CPRM)', url:'https://www.sgb.gov.br', desc:'Mapas geológicos e recursos minerais.'},
-    {tipo:'busca', nome:'Brumadinho e Mariana — documentário', url:'https://www.youtube.com/results?search_query=Brumadinho+Mariana+barragem+document%C3%A1rio', desc:'Os desastres da mineração.'}
   ]
 },
 
@@ -2934,7 +2984,7 @@ const AULAS = {
     <tr><th>Pico</th><th>Altitude</th><th>Local</th></tr>
     <tr><td>Pico da Neblina</td><td>≈ 2.995 m</td><td>AM (Serra do Imeri, fronteira com a Venezuela)</td></tr>
     <tr><td>Pico 31 de Março</td><td>≈ 2.974 m</td><td>AM</td></tr>
-    <tr><td>Pico da Bandeira</td><td>≈ 2.892 m</td><td>Divisa MG/ES (Serra do Caparaó)</td></tr>
+    <tr><td>Pico da Bandeira</td><td>≈ 2.891 m</td><td>Divisa MG/ES (Serra do Caparaó)</td></tr>
   </table>
   <h3>4. Algumas paisagens</h3>
   <ul>
@@ -2942,7 +2992,15 @@ const AULAS = {
     <li><b>Chapadas</b>: planaltos sedimentares de topo plano (Chapada Diamantina, dos Veadeiros, dos Guimarães, do Araripe).</li>
     <li><b>Planície Amazônica</b> e <b>Planície do Pantanal</b>: áreas de sedimentação.</li>
     <li><b>Inselbergs</b>: morros isolados de rocha resistente que restaram em meio a superfícies aplainadas (comuns no sertão).</li>
-  </ul>`,
+  </ul>
+<h3>5. Atualização: o Brasil tem montanhas, sim</h3>
+<p>Por décadas a escola ensinou que "o Brasil não tem montanhas", porque montanha seria só dobramento recente, como os Andes. Um grupo de geógrafos e geólogos coordenado pelo IBGE trabalhou seis anos no <b>Sistema Brasileiro de Classificação de Relevo (SBCR)</b> e concluiu o contrário: montanha se define pela <b>forma</b> (altura, encosta íngreme), não pela idade. Serra do Mar, Mantiqueira e Caparaó entram.</p>
+<table class="dados"><thead><tr><th>Se a prova pedir…</th><th>Responda</th></tr></thead><tbody><tr><td>Dobramentos modernos no Brasil</td><td>Não existem</td></tr><tr><td>Montanhas no Brasil</td><td>Existem, segundo a classificação nova; provas antigas podem dizer que não</td></tr><tr><td>Critério de Ab'Sáber</td><td>Processo: erosão ou sedimentação</td></tr><tr><td>Novidade de Ross</td><td>Depressões, com radar</td></tr></tbody></table>
+<h3>6. Relevo que se sente</h3>
+<table class="dados"><thead><tr><th>Lugar no Ceará</th><th>Altitude aproximada</th><th>Efeito</th></tr></thead><tbody><tr><td>Fortaleza</td><td>Perto de 20 m</td><td>Quente e úmida, com vento do mar</td></tr><tr><td>Guaramiranga, no Maciço de Baturité</td><td>Perto de 865 m</td><td>Cerca de 5 °C a menos, neblina e café</td></tr><tr><td>Quixadá</td><td>Perto de 190 m</td><td>Quente e seca, no meio da Depressão Sertaneja</td></tr></tbody></table>
+<p>A conta confere com a aula 8: 865 m ÷ 100 × 0,6 °C dá aproximadamente <b>5 °C</b>. As altitudes da tabela são aproximadas.</p>
+<div class="box box-analogia"><span class="rot">Como nasce um monólito</span><p>Quixadá já foi terreno alto. Durante milhões de anos a chuva e o calor gastaram a rocha em volta, mais rachada, e sobrou a mais resistente. O monólito não cresceu do chão: foi o chão que desceu ao redor dele.</p></div>
+`,
   conceitos:[
     ['Planalto','Superfície onde predomina a erosão.'],
     ['Planície','Superfície onde predomina a sedimentação.'],
@@ -2963,6 +3021,8 @@ const AULAS = {
     'O relevo brasileiro é antigo, desgastado e de altitudes modestas.'
   ],
   links:[
+    {"tipo": "site", "nome": "Geógrafos reconhecem as montanhas do Brasil — Pesquisa Fapesp", "url": "https://revistapesquisa.fapesp.br/geografos-reconhecem-as-montanhas-do-brasil/", "desc": "A nova classificação, explicada."},
+    {"tipo": "site", "nome": "IBGE revê altitudes de sete pontos culminantes", "url": "https://agenciadenoticias.ibge.gov.br/pt/agencia-sala-de-imprensa/15275-geociencias-ibge-reve-as-altitudes-de-sete-pontos-culminantes.html?lang=pt-BR", "desc": "As medidas oficiais."},
     {tipo:'yt', nome:'Classificação do relevo brasileiro: Ross, Azevedo e Ab\'Sáber — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=M1jO8NKvoag', desc:'Da série "Geografia do Brasil".'},
     {tipo:'yt', nome:'Formas do relevo brasileiro: perfis Norte, Nordeste e Centro-Oeste/Sudeste — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=ewQC28D0T1E', desc:'Perfis topográficos do país.'},
     {tipo:'yt', nome:'Aziz Ab\'Sáber — perfil', url:'https://www.youtube.com/watch?v=rYdpMC4KneY', desc:'O geógrafo e a Teoria dos Refúgios.'}
@@ -3008,7 +3068,16 @@ const AULAS = {
     <li><b>Tropical litorâneo (atlântico)</b>: quente e úmido no litoral.</li>
     <li><b>Semiárido</b>: chuvas escassas e irregulares (sertão nordestino, aula 9).</li>
     <li><b>Subtropical</b>: estações bem definidas, chuvas distribuídas, geadas e até neve nas serras (Sul).</li>
-  </ul>`,
+  </ul>
+<h3>6. Agora: o El Niño de 2026–2027</h3>
+<p>Enquanto esta aula era revisada, em dezembro de 2026, o Pacífico vivia um El Niño <b>muito forte</b>, entre os mais intensos já registrados. O Cemaden apontou aquecimento acima de 3 °C na área de referência.</p>
+<table class="dados"><thead><tr><th>Data</th><th>Ceará</th></tr></thead><tbody><tr><td>Novembro de 2026</td><td>Funceme indica 80% de chance de o El Niño seguir forte de dezembro a fevereiro</td></tr><tr><td>13 de novembro de 2026</td><td>Estado declara emergência em <b>65 municípios</b> por 180 dias, segundo a imprensa</td></tr><tr><td>Fevereiro a maio de 2027</td><td>Quadra chuvosa com risco de ser irregular e abaixo da média</td></tr></tbody></table>
+<div class="box box-debate"><span class="rot">El Niño forte é seca certa?</span><p>Não. A própria Funceme avisa que ele não decide sozinho. O <b>Atlântico</b> pode piorar ou aliviar: se o Atlântico Sul estiver mais quente que o Norte, a ZCIT desce e a chuva pode vir mesmo com El Niño. Por isso o prognóstico é dado em <b>probabilidades</b>, e não em sim ou não.</p></div>
+<h3>7. Como ler um prognóstico</h3>
+<table class="dados"><thead><tr><th>Categoria</th><th>Chance (exemplo)</th></tr></thead><tbody><tr><td>Abaixo da média</td><td>45%</td></tr><tr><td>Em torno da média</td><td>35%</td></tr><tr><td>Acima da média</td><td>20%</td></tr></tbody></table>
+<p>Neste exemplo inventado, "abaixo" é o mais provável, mas há 55% de chance de <b>não</b> ser abaixo. Se chover bem, a previsão não errou. Ela se avalia em muitos anos, como a chance de um dado.</p>
+<p><b>Tempo e clima na mesma frase:</b> uma semana fria não desmente o aquecimento global, assim como um aluno faltar um dia não desmente que a turma é frequente.</p>
+`,
   conceitos:[
     ['Massa de ar','Grande volume de ar com temperatura e umidade semelhantes.'],
     ['Frente fria','Encontro de massa fria com massa quente, trazendo chuva e queda de temperatura.'],
@@ -3030,6 +3099,8 @@ const AULAS = {
     'Climas: equatorial, tropical, tropical de altitude, litorâneo, semiárido e subtropical.'
   ],
   links:[
+    {"tipo": "site", "nome": "El Niño pode comprometer a quadra chuvosa de 2027 — O Povo (nov. 2026)", "url": "https://www.opovo.com.br/noticias/ceara/2026/11/23/el-nino-pode-comprometer-quadra-chuvosa-do-ceara-em-2027.html", "desc": "O que diz a Funceme."},
+    {"tipo": "site", "nome": "\"Muito forte\", El Niño pode atingir recorde — O Povo (dez. 2026)", "url": "https://mais.opovo.com.br/jornal/cidades/2026/12/01/com-intensidade-muito-forte-el-nino-pode-atingir-recorde-historico.html", "desc": "Nota do Cemaden e situação dos açudes."},
     {tipo:'yt', nome:'Massas de ar no Brasil: atuação no verão e inverno — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=nGVaoLECsZ4', desc:'Da série "Geografia do Brasil".'},
     {tipo:'yt', nome:'Tudo o que você precisa saber sobre o clima do Brasil', url:'https://www.youtube.com/watch?v=EShKu2QGIJU', desc:'Como as massas de ar atuam no clima brasileiro.'},
     {tipo:'yt', nome:'Massas de ar — Brasil Escola', url:'https://youtube.com/watch?v=HM2FDn7aoKw', desc:'Conceito e deslocamento das massas de ar.'},
@@ -3071,7 +3142,17 @@ const AULAS = {
     <li><b>Transposição do Rio São Francisco</b> (Projeto de Integração): canais que levam água do São Francisco para bacias do Ceará, Paraíba, Pernambuco e Rio Grande do Norte. O <b>Eixo Norte</b> levou água ao Ceará (chegando por Jati) a partir de 2020. Defensores destacam a segurança hídrica de milhões de pessoas; críticos apontam custos, atrasos e impactos ambientais.</li>
   </ul>
   <h3>6. Desertificação</h3>
-  <p>O desmatamento, o uso intensivo do solo e as mudanças climáticas provocam <b>desertificação</b> em núcleos como <b>Irauçuba</b> (CE), Gilbués (PI), Seridó (RN/PB) e Cabrobó (PE).</p>`,
+  <p>O desmatamento, o uso intensivo do solo e as mudanças climáticas provocam <b>desertificação</b> em núcleos como <b>Irauçuba</b> (CE), Gilbués (PI), Seridó (RN/PB) e Cabrobó (PE).</p>
+<h3>7. Aprofundando: o que é Semiárido por lei</h3>
+<p>Para entrar na lista oficial, o município precisa cumprir <b>pelo menos um</b> critério em qualquer parte do território:</p>
+<ol><li>Chuva média de até <b>800 mm</b> por ano.</li><li><b>Índice de Aridez</b> de até 0,50: a chuva cobre no máximo metade do que o clima evaporaria.</li><li><b>Déficit hídrico</b> em 60% ou mais dos dias do ano.</li></ol>
+<p>Pela revisão com dados de 1991 a 2020, são <b>1.477 municípios</b> em 11 estados. A lista inclui Minas Gerais, Maranhão e até o Espírito Santo. O IBGE avisa que não é o autor do recorte: quem define é a SUDENE.</p>
+<table class="dados"><thead><tr><th>Balanço de água (exemplo)</th><th>Quantidade</th></tr></thead><tbody><tr><td>Chove</td><td>700 mm por ano</td></tr><tr><td>O clima poderia evaporar</td><td>2.000 mm por ano</td></tr><tr><td>Índice de aridez</td><td>700 ÷ 2.000 = 0,35: semiárido</td></tr></tbody></table>
+<h3>8. Cisterna: a conta que muda a vida</h3>
+<p>Um telhado de 40 m² num ano de 500 mm de chuva recolhe 40 × 500 = 20.000 litros. Descontando perdas, sobram uns <b>16 mil litros</b>, justamente o tamanho da cisterna de placas. Para cinco pessoas, dá cerca de 13 litros por dia para cada uma durante oito meses: beber e cozinhar.</p>
+<table class="dados"><thead><tr><th>Obra grande</th><th>Obra pequena</th></tr></thead><tbody><tr><td>Abastece cidades e indústria</td><td>Abastece a casa isolada</td></tr><tr><td>Cara, central e lenta</td><td>Barata, espalhada e rápida</td></tr><tr><td>Evapora muito</td><td>Fechada, quase não evapora</td></tr></tbody></table>
+<div class="box box-debate"><span class="rot">Grande ou pequeno?</span><p>Os dois. Fortaleza não vive de cisterna, e a família a 20 km do canal não vive de transposição. O erro histórico foi fazer só a obra grande e chamar isso de solução.</p></div>
+`,
   dados:[
     ['Chuva anual típica','300 a 800 mm','INSA/SUDENE'],
     ['Capacidade do Castanhão','≈ 6,7 bilhões de m³','DNOCS'],
@@ -3088,7 +3169,7 @@ const AULAS = {
     ['O problema do semiárido é falta de chuva.','Chove, mas de forma concentrada e irregular; o problema é armazenar e distribuir a água.'],
     ['O sertão é deserto.','É semiárido, com a Caatinga, vegetação rica e adaptada.']
   ],
-  ceara:`<p>Cerca de 93% do território cearense está no Semiárido. O estado criou um sistema de gestão de águas (COGERH, comitês de bacia), tem uma rede de grandes açudes interligados por canais (Eixão das Águas, Cinturão das Águas) e recebe água da transposição. Irauçuba, no norte do estado, é um dos núcleos de desertificação mais estudados do país.</p>`,
+  ceara:`<p>Quase todo o território cearense está no Semiárido. O estado criou um sistema de gestão de águas (COGERH, comitês de bacia), tem uma rede de grandes açudes interligados por canais (Eixão das Águas, Cinturão das Águas) e recebe água da transposição. Irauçuba, no norte do estado, é um dos núcleos de desertificação mais estudados do país.</p>`,
   resumo:[
     'Semiárido: 300 a 800 mm de chuva, irregulares, com alta evaporação.',
     'Causas: posição da ZCIT, El Niño, Dipolo do Atlântico, relevo e massas de ar enfraquecidas.',
@@ -3136,7 +3217,18 @@ const AULAS = {
     <li><b>Urucuia</b> (oeste da Bahia): alimenta rios da bacia do São Francisco.</li>
   </ul>
   <h3>5. Desafios</h3>
-  <p>Poluição por esgoto e indústrias, desmatamento de nascentes e matas ciliares, conflitos entre usos (irrigação, abastecimento, energia), secas mais intensas — como a <b>crise hídrica de São Paulo</b> (2014–2015) e as secas recordes da Amazônia (2023–2024), quando o Rio Negro atingiu os níveis mais baixos já medidos em Manaus. A <b>Lei das Águas</b> (1997) estabeleceu a gestão por bacia, com comitês que reúnem governo, usuários e sociedade.</p>`,
+  <p>Poluição por esgoto e indústrias, desmatamento de nascentes e matas ciliares, conflitos entre usos (irrigação, abastecimento, energia), secas mais intensas — como a <b>crise hídrica de São Paulo</b> (2014–2015) e as secas recordes da Amazônia (2023–2024), quando o Rio Negro atingiu os níveis mais baixos já medidos em Manaus. A <b>Lei das Águas</b> (1997) estabeleceu a gestão por bacia, com comitês que reúnem governo, usuários e sociedade.</p>
+<h3>6. Aprofundando: água demais longe, de menos perto</h3>
+<table class="dados"><thead><tr><th>Região</th><th>Parte da água doce superficial (aproximada)</th><th>Parte da população (aproximada)</th></tr></thead><tbody><tr><td>Norte</td><td>Quase 70%</td><td>8%</td></tr><tr><td>Nordeste</td><td>3%</td><td>27%</td></tr><tr><td>Sudeste</td><td>6%</td><td>42%</td></tr></tbody></table>
+<p>Esses números, muito usados em aula, são aproximados, mas explicam o país: a água está longe das torneiras.</p>
+<h3>7. Quando até a Amazônia seca</h3>
+<table class="dados"><thead><tr><th>Data</th><th>Rio Negro em Manaus</th></tr></thead><tbody><tr><td>Outubro de 2023</td><td>12,70 m, recorde desde 1902</td></tr><tr><td>Outubro de 2024</td><td>Recorde quebrado de novo: no dia 14, o rio estava em <b>12,28 m</b> e ainda descia</td></tr></tbody></table>
+<p>O El Niño e o Atlântico Norte quente cortaram as chuvas. Comunidades ficaram isoladas, porque na Amazônia o rio é a estrada. Com um novo El Niño forte em 2026, o risco volta em 2027.</p>
+<h3>8. Quem gasta a água?</h3>
+<p>A maior parte da água <b>consumida</b> no país vai para a <b>irrigação</b>, não para o banho. Isso leva à ideia de <b>água virtual</b>: exportar soja, carne e melão é exportar a água usada para produzi-los.</p>
+<div class="box box-debate"><span class="rot">Aquífero não é um lago subterrâneo</span><p>A água ocupa poros e rachaduras da rocha, como numa esponja. Em boa parte do Guarani ela está funda, e em alguns pontos é salgada ou tem flúor demais. E a recarga é lenta: há água ali com milhares de anos. Bombear mais do que repõe é gastar poupança.</p></div>
+<p><b>No Ceará</b>, a água dos açudes é repartida em reuniões públicas. Usuários, prefeituras e estado decidem quanto cada açude vai soltar, a chamada <b>alocação negociada</b>. Em ano de seca, a lei manda atender primeiro gente e animais.</p>
+`,
   dados:[
     ['Participação na água doce superficial do mundo','≈ 12%','ANA'],
     ['Regiões hidrográficas','12','ANA/CNRH'],
@@ -3162,6 +3254,7 @@ const AULAS = {
     'Água abundante, mas mal distribuída e ameaçada por poluição e secas.'
   ],
   links:[
+    {"tipo": "site", "nome": "Seca extrema: Rio Negro no menor nível em 122 anos — IHU", "url": "https://ihu.unisinos.br/644482-seca-extrema-rio-negro-atinge-seu-menor-nivel-em-122-anos", "desc": "A sequência de recordes."},
     {tipo:'yt', nome:'Bacias hidrográficas brasileiras — Prof. Rafael Barreto', url:'https://www.youtube.com/watch?v=GUYRCjgD9Jo', desc:'Da série "Geografia do Brasil".'},
     {tipo:'yt', nome:'Bacias hidrográficas do Brasil — aula completa', url:'https://www.youtube.com/watch?v=j2btPAQEfA4', desc:'Usos, potencial hidrelétrico e impactos.'},
     {tipo:'yt', nome:'Aquíferos: Guarani e Alter do Chão', url:'https://www.youtube.com/watch?v=flJYvHPyyJQ', desc:'Os dois principais aquíferos do Brasil.'},
@@ -3191,7 +3284,15 @@ const AULAS = {
   <h3>4. A Teoria dos Refúgios</h3>
   <p>Ab'Sáber também ajudou a formular a <b>Teoria dos Refúgios</b>: durante as glaciações, o clima ficou mais seco, e a floresta tropical se retraiu para "ilhas" úmidas (refúgios), cercadas por vegetação aberta. Quando o clima voltou a ficar úmido, a floresta se expandiu novamente a partir desses refúgios. A teoria ajudaria a explicar a enorme biodiversidade e a presença de "brejos" de mata úmida no meio do sertão. Ela foi influente, mas hoje é debatida por biólogos e paleoclimatólogos.</p>
   <h3>5. Domínio x bioma</h3>
-  <p>Domínio morfoclimático (Ab'Sáber) e <b>bioma</b> (IBGE, aula 12) são classificações parecidas, mas com critérios diferentes: o domínio integra relevo e clima; o bioma enfatiza a vegetação e a fauna. Por isso os mapas não coincidem exatamente.</p>`,
+  <p>Domínio morfoclimático (Ab'Sáber) e <b>bioma</b> (IBGE, aula 12) são classificações parecidas, mas com critérios diferentes: o domínio integra relevo e clima; o bioma enfatiza a vegetação e a fauna. Por isso os mapas não coincidem exatamente.</p>
+<h3>6. Aprofundando: a Teoria dos Refúgios foi derrubada?</h3>
+<p>A ideia inicial veio do zoólogo <b>Paulo Vanzolini</b>; o ornitólogo alemão <b>Jürgen Haffer</b> a formulou em 1969, e <b>Ab'Sáber</b> a aplicou às paisagens brasileiras. Depois ela enfrentou um teste duro: o <b>pólen antigo</b> preservado no fundo de lagos.</p>
+<table class="dados"><thead><tr><th>A favor</th><th>Contra</th></tr></thead><tbody><tr><td>Manchas de aves diferentes parecem marcar antigos refúgios</td><td>O pólen mostra floresta em lugares que deveriam ter virado savana</td></tr><tr><td>Formas de relevo sugerem climas mais secos</td><td>O clima não foi seco por igual: variou de uma parte a outra</td></tr><tr><td>Brejos de altitude têm espécies isoladas</td><td>Muitas espécies são mais antigas que as glaciações usadas na teoria</td></tr></tbody></table>
+<p>Em 2001, <b>Paul Colinvaux</b> e colegas publicaram um artigo cujo título já dizia que o modelo deveria ser descartado. Hoje a maioria combina explicações: rios que separam populações, a subida dos Andes, mudanças de clima e muito tempo.</p>
+<div class="box box-debate"><span class="rot">Por que ainda ensinar?</span><p>Porque foi uma boa teoria: explicava muito e podia ser testada. Quando os dados chegaram, ela teve de recuar. Em concurso, saiba o que ela diz e lembre que é contestada para a Amazônia. Para os brejos do Nordeste, a ideia de matas que já foram mais extensas continua útil.</p></div>
+<h3>7. Leia a paisagem do Ceará</h3>
+<table class="dados"><thead><tr><th>Você vê…</th><th>Você está em…</th></tr></thead><tbody><tr><td>Morros soltos de pedra e chão raso</td><td>Depressão Sertaneja, domínio da Caatinga</td></tr><tr><td>Neblina, samambaia e café sombreado</td><td>Brejo de altitude, em Baturité</td></tr><tr><td>Paredão de um lado e descida suave do outro</td><td>Cuesta da Ibiapaba</td></tr><tr><td>Carnaúbas enfileiradas em várzea</td><td>Vale de rio, como o Jaguaribe</td></tr></tbody></table>
+`,
   conceitos:[
     ['Domínio morfoclimático','Área com relevo, clima, solos e vegetação integrados.'],
     ['Faixa de transição','Área entre domínios com características misturadas.'],
@@ -3211,9 +3312,11 @@ const AULAS = {
     'Teoria dos Refúgios: florestas retraídas e expandidas com as glaciações.'
   ],
   links:[
+    {"tipo": "yt", "nome": "Domínios morfoclimáticos segundo Ab'Sáber: resumo para concursos", "url": "https://www.youtube.com/watch?v=VjNjwzflDPg", "desc": "Voltado para provas."},
+    {"tipo": "yt", "nome": "Domínios naturais: ameaças e conservação", "url": "https://www.youtube.com/watch?v=V3bQPu6UgFw", "desc": "O estado atual de cada domínio."},
+    {"tipo": "site", "nome": "Refúgios abalados — Pesquisa Fapesp", "url": "https://revistapesquisa.fapesp.br/refugios-abalados/", "desc": "As críticas à teoria, em português."},
     {tipo:'yt', nome:'Biomas e domínios morfoclimáticos brasileiros — Curso de Geografia Física do Brasil (aula 9)', url:'https://www.youtube.com/watch?v=G_UAWKdglbc', desc:'Aula sobre domínios e biomas.'},
     {tipo:'yt', nome:'Aziz Ab\'Sáber — perfil', url:'https://www.youtube.com/watch?v=rYdpMC4KneY', desc:'O geógrafo e seus conceitos.'},
-    {tipo:'busca', nome:'Domínios morfoclimáticos de Ab\'Sáber', url:'https://www.youtube.com/results?search_query=dom%C3%ADnios+morfoclim%C3%A1ticos+Ab%27S%C3%A1ber+aula', desc:'Aulas sobre a classificação.'}
   ]
 },
 
