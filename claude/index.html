@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#13242e">
-<title>Mestre do Claude</title>
+<title>Claude</title>
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,400&family=Overpass+Mono&display=swap">
@@ -155,7 +155,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
       <g class="pop"><circle cx="96" cy="30" r="8" fill="#e0914f"/><path d="M96 30 L96 12 L108 17 L96 22" fill="#e4ede8"/></g>
       <circle class="pop" cx="22" cy="84" r="5" fill="#e4ede8"/>
     </svg>
-    <h1>Mestre do Claude</h1>
+    <h1>Claude</h1>
     <p>Do prompt ao agente</p>
     <small>Toque para pular</small>
   </div>
@@ -163,7 +163,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 
 <header>
   <button class="ib" id="menu" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <a class="brand" href="#inicio"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="var(--ink)"/><path d="M22 84 C40 80 42 58 58 56 S78 44 96 30" fill="none" stroke="var(--mag)" stroke-width="10" stroke-linecap="round"/><circle cx="96" cy="30" r="10" fill="var(--brown)"/></svg>Mestre do Claude</a>
+  <a class="brand" href="#inicio"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="var(--ink)"/><path d="M22 84 C40 80 42 58 58 56 S78 44 96 30" fill="none" stroke="var(--mag)" stroke-width="10" stroke-linecap="round"/><circle cx="96" cy="30" r="10" fill="var(--brown)"/></svg>Claude</a>
   <button class="ib" id="theme" aria-label="Alternar tema claro ou escuro"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 </header>
 <div id="veil"></div>
@@ -339,7 +339,7 @@ function projBind(id) {
   const tplOf = k => { const [si, ii] = k.split('-').map(Number); return D.proj[id][si].items[ii].p; };
   const refresh = () => {
     M.querySelectorAll('pre[data-tpl]').forEach(pre => pre.textContent = fillTpl(id, tplOf(pre.dataset.tpl)));
-    $('#resumo').textContent = 'Fiz o projeto do nível ' + D.trilhas.flatMap(t => t.niveis).find(n => n.id === id).t + ' da trilha "' + D.trilhas.find(t => id.startsWith(t.id)).t + '", do curso Mestre do Claude. Revise o que fiz, aponte o que pode melhorar e sugira um próximo passo.\n\n' + projResumo(id);
+    $('#resumo').textContent = 'Fiz o projeto do nível ' + D.trilhas.flatMap(t => t.niveis).find(n => n.id === id).t + ' da trilha "' + D.trilhas.find(t => id.startsWith(t.id)).t + '", do curso Claude. Revise o que fiz, aponte o que pode melhorar e sugira um próximo passo.\n\n' + projResumo(id);
     const [ok, tot] = projCount(id); $('#pc').textContent = `${ok} de ${tot} itens feitos`; $('#pcb').style.width = (tot ? 100 * ok / tot : 0) + '%';
   };
   const save = () => { store.set('mc-proj', PA); refresh(); };

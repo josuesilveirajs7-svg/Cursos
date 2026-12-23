@@ -100,7 +100,7 @@
     C.modulos.some(function (m) {
       return m.aulas.some(function (a, i) { if (!estado.aulas[a.id]) { prox = { m: m, a: a, i: i + 1 }; return true; } return false; });
     });
-    var h = '<section class="heroi"><span class="rotulo">Curso</span><h1>Doutrina Espírita: compreender e debater</h1>' +
+    var h = '<section class="heroi"><span class="rotulo">Curso</span><h1>ESPIRITISMO</h1>' +
       "<p>Um curso para entender a lógica interna do Espiritismo, de onde ele vem, que problemas tenta resolver e onde é contestado. Sem decoreba: o objetivo é você conseguir reconstruir as ideias com suas palavras e debater bem, defendendo ou criticando com rigor.</p></section>";
     h += '<div class="cartao"><h2>Seu progresso</h2><div class="meta" style="display:flex;gap:10px;align-items:center">' + barra(ta ? feitas / ta : 0) + "<span class=\"pequeno\">" + feitas + "/" + ta + " aulas</span></div>" +
       '<div class="botoes">' + (prox ? '<a class="botao" href="#/aula/' + prox.m.n + "/" + prox.i + '">' + (feitas ? "Continuar" : "Começar") + ": Aula " + prox.a.id.replace("-", ".") + "</a>" : '<a class="botao" href="#/arena">Curso concluído — praticar na Arena</a>') +
@@ -384,7 +384,7 @@
     var doc = global.document, main = doc.getElementById("conteudo");
     var r = rotear(global.location.hash);
     main.innerHTML = r.html;
-    doc.title = r.titulo + " · Doutrina Espírita";
+    doc.title = r.titulo + " · ESPIRITISMO";
     Array.prototype.forEach.call(doc.querySelectorAll(".abas a"), function (a) { a.classList.toggle("ativo", a.getAttribute("data-aba") === r.aba); });
     var base = (global.location.hash || "#/").split("?")[0];
     Array.prototype.forEach.call(doc.querySelectorAll(".menu a"), function (a) { a.classList.toggle("ativo", a.getAttribute("href") === base); });

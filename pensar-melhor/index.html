@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pensar Melhor — Curso</title>
+<title>Estratégia e Decisão</title>
 <style>
 :root{
   --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f1eee7; --text:#1d2126; --muted:#5d636b; --faint:#8a9099;
@@ -274,7 +274,7 @@ function m(rowP,colP,rows,cols,cells,opt){opt=opt||{};var eq=opt.eq||[];
 </script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#2f6fdb">
-<meta name="description" content="Pensar Melhor: curso gratuito de Teoria dos Jogos, Vieses Cognitivos, Curadoria de informação e Desenvolvimento econômico.">
+<meta name="description" content="Estratégia e Decisão: curso gratuito de Teoria dos Jogos, Vieses Cognitivos, Curadoria de informação e Desenvolvimento econômico.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -286,7 +286,7 @@ function m(rowP,colP,rows,cols,cells,opt){opt=opt||{};var eq=opt.eq||[];
     <path class="sp-base" d="M206 410h100M222 446h68" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
     <path class="sp-check" d="M214 232l30 30 56-62" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
   </svg></div>
-  <div class="sp-name">Pensar Melhor</div>
+  <div class="sp-name">Estratégia e Decisão</div>
   <div class="sp-sub">Curso</div>
   <div class="sp-skip">Toque para pular</div>
 </div>
@@ -296,7 +296,7 @@ el.addEventListener('click',hide);el.addEventListener('touchstart',hide,{passive
 setTimeout(hide,rm?700:1900);})();</script>
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Abrir sumário">☰</button>
-  <a class="brand" href="#">Pensar Melhor <small>curso aberto</small></a>
+  <a class="brand" href="#">Estratégia e Decisão <small>curso aberto</small></a>
   <span class="spacer"></span>
   <button class="iconbtn" id="homeBtn" aria-label="Trilhas" title="Escolher trilha">⌂</button>
   <button class="iconbtn" id="themeBtn" aria-label="Alternar modo claro/escuro" title="Modo claro/escuro">☾</button>
@@ -14479,9 +14479,9 @@ var curTrack=null, curLevel=null, activeId=null, obs=null, lockObs=0;
 function renderHome(){
   curTrack=null; curLevel=null; if(obs){obs.disconnect();obs=null}
   $('#sidebar').hidden=true; $('#main').classList.add('nosb'); $('#menuBtn').classList.add('hide');
-  document.title='Pensar Melhor — Curso';
+  document.title='Estratégia e Decisão';
   var last=S.last&&ITEMS[S.last.id];
-  var h='<div class="hero"><div class="crumb">Curso aberto · do zero ao avançado</div><h1>Pensar melhor: escolha sua trilha</h1>'+
+  var h='<div class="hero"><div class="crumb">Curso aberto · do zero ao avançado</div><h1>Estratégia e Decisão: escolha sua trilha</h1>'+
   '<p>Quatro trilhas que se conversam: como pessoas e empresas agem estrategicamente, como a mente erra de forma previsível, como escolher o que entra na sua cabeça e por que alguns países enriquecem. Cada trilha tem quatro níveis: Básico, Intermediário, Avançado e Especialista.</p>';
   h+='<p style="display:flex;flex-wrap:wrap;gap:10px">'+(last?'<a class="btn" href="#'+last.id+'">Continuar de onde parei: '+esc(last.title)+' →</a>':'')+'<button class="btn ghost" data-reset="all">↺ Reiniciar progresso</button></p>';
   h+='</div><div class="cards">';
@@ -14726,7 +14726,7 @@ function route(){
   if(it) t=it.track; else if(gm){t=trackById(gm[1]); isGloss=true; gfocus=gm[2]||null;} else t=trackById(h);
   if(!t){renderHome();return}
   if(curTrack!==t||!$('#toc')){curTrack=t; if(it) curLevel=it.level; renderSidebar(t); }
-  document.title=t.nome+' — Pensar Melhor';
+  document.title=t.nome+' — Estratégia e Decisão';
   if(isGloss){renderGlossary(t,gfocus);return}
   if(!it){renderTrackHome(t);renderToc(t,$('#search').value);return}
   var lvChanged = curLevel!==it.level || !$('#it-'+it.id);

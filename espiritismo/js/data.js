@@ -2,7 +2,7 @@
    Formato de texto: parágrafos separados por linha em branco; **negrito**, *itálico*;
    linhas iniciadas por "- " viram lista. */
 var CURSO = {
-  titulo: "Doutrina Espírita — compreender e debater",
+  titulo: "ESPIRITISMO",
   modulos: []
 };
 CURSO.modulos.push({

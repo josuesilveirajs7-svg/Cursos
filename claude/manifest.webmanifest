@@ -1,6 +1,6 @@
 {
-  "name": "Mestre do Claude",
-  "short_name": "Mestre Claude",
+  "name": "Claude",
+  "short_name": "Claude",
   "description": "Curso prático: do primeiro prompt ao seu próprio agente.",
   "lang": "pt-BR",
   "start_url": "./",

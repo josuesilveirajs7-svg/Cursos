@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Repertório: Teologia</title>
+<title>TEOLOGIA</title>
 <meta name="description" content="Curso completo e gratuito de teologia, do básico ao nível de mestrado, em português do Brasil.">
 <meta name="theme-color" content="#7a2e1d">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Teologia">
+<meta name="apple-mobile-web-app-title" content="TEOLOGIA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a2e1d'/%3E%3Cpath d='M18 14h28v6H35v30h-6V20H18z' fill='%23fffdf8'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -230,7 +230,7 @@ a.card:hover{border-color:var(--accent)}
 <div class="app">
   <header class="top">
     <button class="ib" id="menuBtn" aria-label="Abrir sumário">☰</button>
-    <a class="ttl" href="#inicio">Repertório: Teologia</a>
+    <a class="ttl" href="#inicio">TEOLOGIA</a>
     <a class="ib" href="#busca" aria-label="Buscar">⌕</a>
     <button class="ib" data-act="tema" aria-label="Alternar tema">◐</button>
   </header>
@@ -242,7 +242,7 @@ a.card:hover{border-color:var(--accent)}
 
 <script>
 /* =====================================================================
-   MOTOR — Repertório: Teologia
+   MOTOR — TEOLOGIA
    O conteúdo é declarado depois, com trilha(), modulo(), aula(),
    seminario(), autor(), glossario() e linhaDoTempo().
    ===================================================================== */
@@ -357,7 +357,7 @@ function linkItem(a){const k=R.sem[a.id]?'s':'a';return `<a href="${href(k,a.id)
 let current={k:null,id:null,t:null};
 function renderSide(){
   const tid=current.t||S.trilha||'t1';const t=trl(tid);if(!t)return;
-  let h=`<a class="brand" href="#inicio"><span class="brand-mark">R</span><span><b>Repertório: Teologia</b><small>Curso completo e gratuito</small></span></a>`;
+  let h=`<a class="brand" href="#inicio"><span class="brand-mark">T</span><span><b>TEOLOGIA</b><small>Curso completo e gratuito</small></span></a>`;
   h+=`<div class="tabs" role="tablist">`+R.trilhas.map((x,i)=>`<a href="#t-${x.id}" ${x.id===tid?'aria-current="page"':''} title="${esc(x.titulo)}">${i+1} · ${esc(x.curto)}</a>`).join('')+`</div>`;
   h+=`<h2><a href="#t-${t.id}">Trilha ${R.trilhas.indexOf(t)+1} · ${esc(t.titulo)}</a></h2>`;
   for(let n=1;n<=4;n++){
@@ -390,7 +390,7 @@ function pInicio(){
   const totalItens=todas.length+Object.keys(R.sem).length;
   const last=S.last&&(R.aula[S.last]||R.sem[S.last]);
   let h=`<div class="page wide"><div class="hero"><div class="kicker">Curso livre · do bacharelado ao mestrado</div>
-  <h1>Repertório: Teologia</h1>
+  <h1>TEOLOGIA</h1>
   <p class="lead">Uma formação completa em teologia, em português do Brasil: Bíblia e interpretação, teologia sistemática, história da Igreja e teologia prática. Aulas longas para ler, vídeos para assistir e leituras para aprofundar. Sem provas, sem tarefas — só estudo.</p>
   <div class="stats"><div><b>4</b>trilhas</div><div><b>4</b>níveis</div><div><b>${todas.length}</b>aulas</div><div><b>${Object.keys(R.sem).length}</b>seminários</div><div><b>${prontas}</b>aulas publicadas</div></div>
   <div class="bar" title="Seu progresso"><i style="width:${totalItens?Math.round(100*feitas/totalItens):0}%"></i></div>
@@ -541,7 +541,7 @@ function go(){
   else html=p404();
   $('#conteudo').innerHTML=html;document.body.classList.remove('menu');closePop();
   renderSide();
-  const t=document.querySelector('#conteudo h1');document.title=(t&&path!=='inicio'?t.textContent+' · ':'')+'Repertório: Teologia';
+  const t=document.querySelector('#conteudo h1');document.title=(t&&path!=='inicio'?t.textContent+' · ':'')+'TEOLOGIA';
   // âncoras internas (param)
   let target=null;
   if(param&&path==='glossario')target=param.startsWith('L-')?document.querySelector(`[data-l="${param.slice(2)}"]`):document.getElementById('g-'+param);
@@ -591,7 +591,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefer
 (function(){try{
   const base=location.href.split('#')[0];
   const icon='data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#7a2e1d'/><path d='M144 112h224v48h-88v240h-48V160h-88z' fill='#fffdf8'/></svg>");
-  const man={name:'Repertório: Teologia',short_name:'Teologia',description:'Curso completo e gratuito de teologia',lang:'pt-BR',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#f6f1e8',theme_color:'#7a2e1d',icons:[{src:icon,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};
+  const man={name:'TEOLOGIA',short_name:'Teologia',description:'Curso completo e gratuito de teologia',lang:'pt-BR',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#f6f1e8',theme_color:'#7a2e1d',icons:[{src:icon,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};
   if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l);}
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
 }catch(e){}})();
@@ -673,7 +673,7 @@ seminario('t4s4',{trilha:'t4',nivel:4,titulo:'Seminário · Do púlpito à pesqu
 
 /* ---------- PÁGINAS FIXAS ---------- */
 pagina('sobre',{titulo:'Como usar o curso',corpo:`
-O *Repertório: Teologia* é um curso livre e gratuito com a profundidade de uma formação presencial completa, do bacharelado ao mestrado. Não há provas, questionários nem tarefas: você lê as aulas, assiste às aulas em vídeo indicadas e aprofunda com as leituras.
+O *TEOLOGIA* é um curso livre e gratuito com a profundidade de uma formação presencial completa, do bacharelado ao mestrado. Não há provas, questionários nem tarefas: você lê as aulas, assiste às aulas em vídeo indicadas e aprofunda com as leituras.
 
 ## Trilhas e níveis
 
