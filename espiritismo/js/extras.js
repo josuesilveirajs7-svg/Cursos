@@ -386,3 +386,147 @@ EXTRAS.bibliografia = [
 ["Catecismo da Igreja Católica (1992)", "Para conhecer com precisão as posições católicas citadas (§ 1013, 1030-1037, 2116-2117)."]
 ]}
 ];
+
+/* ---------------- VÍDEOS (YouTube, em português) ---------------- */
+EXTRAS.videos = {
+ "1-1": [
+  [
+   "oeClzJ-WKzU",
+   "Espiritismo: toda a história em 20 minutos"
+  ]
+ ],
+ "1-2": [
+  [
+   "g9Wg4ejYtqE",
+   "As irmãs Fox e as mesas girantes (visão espírita)"
+  ],
+  [
+   "BCgK68dgPpU",
+   "O truque das mesas girantes (visão crítica)"
+  ]
+ ],
+ "2-1": [
+  [
+   "-Hj3sTfTe3Q",
+   "Estudando O Livro dos Espíritos: introdução"
+  ]
+ ],
+ "2-2": [
+  [
+   "p4-djsUjDo0",
+   "Allan Kardec e a codificação do Espiritismo"
+  ]
+ ],
+ "3-1": [
+  [
+   "8ZLegdj_fyk",
+   "O Livro dos Espíritos: Deus e as causas primeiras"
+  ]
+ ],
+ "3-2": [
+  [
+   "ugM6ddm8NEo",
+   "Estudando O Livro dos Espíritos: perispírito"
+  ]
+ ],
+ "3-3": [
+  [
+   "0kZwfX0DGdc",
+   "Estudando O Livro dos Espíritos: a reencarnação"
+  ]
+ ],
+ "3-4": [
+  [
+   "gKodtBAKcQg",
+   "Estudando O Livro dos Espíritos: livre-arbítrio"
+  ]
+ ],
+ "4-3": [
+  [
+   "N0C1LkaXWcs",
+   "Falseabilidade em Karl Popper (Brasil Escola)"
+  ],
+  [
+   "udz_-2oQxCU",
+   "O que é ciência? Popper e o falseabilismo"
+  ]
+ ],
+ "5-2": [
+  [
+   "ezH0yA2_kOc",
+   "Estudando O Livro dos Médiuns: obsessão"
+  ]
+ ],
+ "6-1": [
+  [
+   "Da-5HmAkM4w",
+   "Caridade e amor ao próximo em O Livro dos Espíritos"
+  ]
+ ],
+ "7-1": [
+  [
+   "SZ03S-GQoZ4",
+   "Bezerra de Menezes, com o historiador Luciano Klein"
+  ],
+  [
+   "Ig5gf_hFP3c",
+   "Espiritismo no Brasil: origem e expansão"
+  ]
+ ],
+ "7-2": [
+  [
+   "8JD3wmC2ABU",
+   "Chico Xavier no Pinga-Fogo, 1971 (completo)"
+  ]
+ ],
+ "8-2": [
+  [
+   "BD276wm66SU",
+   "Vidas passadas e reencarnação na Bíblia"
+  ]
+ ],
+ "8-3": [
+  [
+   "Xb_x5DCJdRw",
+   "É possível ser católico e espírita? (visão católica)"
+  ],
+  [
+   "VPFMo4scIQM",
+   "Reencarnação e fé cristã (visão católica)"
+  ]
+ ],
+ "9-1": [
+  [
+   "kiDS2mCZetc",
+   "Pesquisa científica em mediunidade: hipóteses explicativas"
+  ]
+ ],
+ "9-2": [
+  [
+   "GFHz6Koh0vU",
+   "Casos estudados por Ian Stevenson (visão favorável)"
+  ]
+ ],
+ "9-3": [
+  [
+   "QZcngEC8CHY",
+   "Mediunidade e relação mente-cérebro: evidências"
+  ],
+  [
+   "vTAXVGwGfQg",
+   "Mediunidade e genética: pesquisadores explicam"
+  ]
+ ],
+ "10-1": [
+  [
+   "iGmM-BnTABU",
+   "Falácia do espantalho e ad hominem"
+  ]
+ ],
+ "10-2": [
+  [
+   "-sDqMP3zZeU",
+   "Falácia do espantalho, introdução à lógica"
+  ]
+ ]
+};

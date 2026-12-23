@@ -205,6 +205,9 @@
     var termos = X.glossario.filter(function (g) { return g[2] === a.id; });
     h += '<div class="fontes"><p><strong>Fontes para consultar:</strong> ' + inline(esc(a.fontes)) + "</p>" +
       (termos.length ? "<p><strong>No glossário:</strong> " + termos.map(function (g) { return '<a href="#/glossario?q=' + encodeURIComponent(g[0]) + '">' + esc(g[0]) + "</a>"; }).join(", ") + "</p>" : "") + "</div>";
+    var vids = (X.videos || {})[a.id] || [];
+    if (vids.length) h += '<div class="fontes"><p><strong>Vídeos sobre o tema:</strong></p><ul>' + vids.map(function (v) {
+      return '<li><a href="https://www.youtube.com/watch?v=' + v[0] + '" target="_blank" rel="noopener">▶ ' + esc(v[1]) + "</a></li>"; }).join("") + "</ul></div>";
     var feita = !!estado.aulas[a.id];
     h += '<div class="botoes"><button class="botao ' + (feita ? "ok" : "") + '" type="button" data-acao="concluir" data-id="' + a.id + '">' +
       (feita ? "✓ Aula concluída" : "Marcar como concluída") + "</button></div>";
