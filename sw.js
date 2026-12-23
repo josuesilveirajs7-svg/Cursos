@@ -1,4 +1,4 @@
-const CACHE='cursos-app-5306dc58',CONT='cursos-conteudo';
+const CACHE='cursos-app-4c43f2d8',CONT='cursos-conteudo';
 const BASE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==CONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
