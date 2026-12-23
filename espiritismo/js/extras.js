@@ -405,6 +405,12 @@ EXTRAS.videos = {
    "O truque das mesas girantes (visão crítica)"
   ]
  ],
+ "1-3": [
+  [
+   "MuCZUR6BWkI",
+   "Mesmer: magnetismo animal e Espiritismo (visão espírita)"
+  ]
+ ],
  "2-1": [
   [
    "-Hj3sTfTe3Q",
@@ -415,6 +421,16 @@ EXTRAS.videos = {
   [
    "p4-djsUjDo0",
    "Allan Kardec e a codificação do Espiritismo"
+  ]
+ ],
+ "2-3": [
+  [
+   "HX-kRUjI4fM",
+   "O primeiro grande cisma: Kardec e Roustaing"
+  ],
+  [
+   "857n3Xl-pCE",
+   "A Gênese e o corpo fluídico de Jesus, com Simoni Privato"
   ]
  ],
  "3-1": [
@@ -441,6 +457,22 @@ EXTRAS.videos = {
    "Estudando O Livro dos Espíritos: livre-arbítrio"
   ]
  ],
+ "4-1": [
+  [
+   "UJBkCx9PhBA",
+   "O Espiritismo é uma religião para Kardec?"
+  ],
+  [
+   "YViXNhn4c2k",
+   "O Espiritismo e seu tríplice aspecto"
+  ]
+ ],
+ "4-2": [
+  [
+   "lc0uyC9G1o8",
+   "O método de Allan Kardec: o controle universal"
+  ]
+ ],
  "4-3": [
   [
    "N0C1LkaXWcs",
@@ -451,16 +483,48 @@ EXTRAS.videos = {
    "O que é ciência? Popper e o falseabilismo"
   ]
  ],
+ "5-1": [
+  [
+   "42o6vXsG8-Y",
+   "O papel dos médiuns nas comunicações"
+  ],
+  [
+   "TIqIbpjj20M",
+   "Os tipos de mediunidade segundo Kardec"
+  ]
+ ],
  "5-2": [
   [
    "ezH0yA2_kOc",
    "Estudando O Livro dos Médiuns: obsessão"
   ]
  ],
+ "5-3": [
+  [
+   "-wL3VlnSQws",
+   "O que é leitura fria"
+  ]
+ ],
  "6-1": [
   [
    "Da-5HmAkM4w",
    "Caridade e amor ao próximo em O Livro dos Espíritos"
+  ]
+ ],
+ "6-2": [
+  [
+   "u1kxT8RKOrU",
+   "Estudando O Céu e o Inferno: penas eternas"
+  ],
+  [
+   "_x--eoi04KI",
+   "Código penal da vida futura"
+  ]
+ ],
+ "6-3": [
+  [
+   "K8nOUn4XG04",
+   "Bioética e Espiritismo (visão espírita)"
   ]
  ],
  "7-1": [
@@ -477,6 +541,18 @@ EXTRAS.videos = {
   [
    "8JD3wmC2ABU",
    "Chico Xavier no Pinga-Fogo, 1971 (completo)"
+  ]
+ ],
+ "7-3": [
+  [
+   "H8_WVoVhOa8",
+   "Análise do Censo 2022: religiões no Brasil"
+  ]
+ ],
+ "8-1": [
+  [
+   "PRrSPgeylQM",
+   "Jesus: modelo e guia, com Artur Valadares"
   ]
  ],
  "8-2": [
@@ -527,6 +603,12 @@ EXTRAS.videos = {
   [
    "-sDqMP3zZeU",
    "Falácia do espantalho, introdução à lógica"
+  ]
+ ],
+ "10-3": [
+  [
+   "V1VzT4FoOrk",
+   "Morte e luto: como ajudar alguém (psicóloga)"
   ]
  ]
 };
