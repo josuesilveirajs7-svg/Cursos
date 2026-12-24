@@ -427,8 +427,8 @@ function pTrilha(id,param){
 function resList(arr,kind){
   if(!arr||!arr.length)return '<p class="empty">Em preparação.</p>';
   return `<ul class="res">`+arr.map(r=>{
-    const u=r.q?yt(r.q):r.u;
-    const pill=r.q?'<span class="pill video">busca no YouTube</span>':(r.tipo?`<span class="pill ${r.tipo==='grátis'?'gratis':'pago'}">${r.tipo}</span>`:'');
+    const u=r.v?'https://www.youtube.com/watch?v='+r.v:r.q?yt(r.q):r.u;
+    const pill=r.v?'<span class="pill video">vídeo</span>':r.q?'<span class="pill video">busca no YouTube</span>':(r.tipo?`<span class="pill ${r.tipo==='grátis'?'gratis':'pago'}">${r.tipo}</span>`:'');
     const titulo=r.autor?`${esc(r.autor)}, <em>${esc(r.titulo)}</em>${r.ano?' ('+esc(r.ano)+')':''}`:esc(r.t||r.titulo);
     const main=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${titulo}</a>`:`<strong>${titulo}</strong>`;
     return `<li>${main}${pill}${r.d?`<div class="d">${inline(esc(r.d))}</div>`:''}</li>`;}).join('')+`</ul>`;
@@ -441,7 +441,7 @@ function pModulo(id){
   <section class="sec"><h2>Aprofundar</h2>`;
   if(!m.aprofundar)return h+`<p class="empty">A seção “Aprofundar” deste módulo chega junto com as suas aulas.</p></section></div>`;
   h+=`<div class="prose">${md(ap.intro||'')}</div>
-  <h3>Vídeos e cursos</h3>${resList([...(ap.cursos||[]),...(ap.videos||[])])}
+  <h3>Vídeos e cursos</h3>${m.ordem.every(x=>(R.aula[x].assista||[]).some(r=>r.v))?'<p class="meta">Os vídeos estão dentro de cada aula deste módulo.</p>'+((ap.cursos||[]).length?resList(ap.cursos):''):resList([...(ap.cursos||[]),...(ap.videos||[])])}
   <h3>Leitura gratuita</h3>${resList(ap.gratis)}
   <h3>Livros de referência</h3>${resList(ap.livros)}
   <h3>Fontes primárias do módulo</h3><ul class="fontes">${(ap.primarias||[]).map(p=>`<li>${inline(p)}</li>`).join('')}</ul></section></div>`;
@@ -462,7 +462,7 @@ function pAula(id,k){
     h+=`<div class="prose">${md(a.corpo)}</div>`;
     let n=2;
     if(a.guardar)h+=`<section class="sec"><h2><span class="n">${++n}</span>Para guardar</h2><ol class="guardar">${a.guardar.map(x=>`<li>${inline(x)}</li>`).join('')}</ol></section>`;
-    if(a.assista)h+=`<section class="sec"><h2><span class="n">${++n}</span>Assista à aula</h2>${resList(a.assista)}<p class="meta" style="margin-top:8px">Os links abrem buscas no YouTube com termos escolhidos para levar a boas aulas; nenhum vídeo específico é indicado por endereço.</p></section>`;
+    if(a.assista)h+=`<section class="sec"><h2><span class="n">${++n}</span>Assista à aula</h2>${resList(a.assista)}<p class="meta" style="margin-top:8px">${a.assista.some(r=>r.q)?'Os links abrem buscas no YouTube com termos escolhidos para levar a boas aulas; nenhum vídeo específico é indicado por endereço.':'Vídeos escolhidos pelo título e pela descrição; alguns expressam a visão de uma tradição.'}</p></section>`;
     if(a.ler)h+=`<section class="sec"><h2><span class="n">${++n}</span>Para ler mais</h2>${resList(a.ler)}</section>`;
     if(a.fontes)h+=`<section class="sec"><h2><span class="n">${++n}</span>Fontes da aula</h2><ul class="fontes">${a.fontes.map(x=>`<li>${inline(x)}</li>`).join('')}</ul></section>`;
   }
@@ -17035,6 +17035,14 @@ fontes:[
 ]
 });
 
+</script>
+<script id="videos-t1-n1">
+R.aula.t1a1.assista=[{"v": "5lydRrkXdeI", "t": "Introdução e cânon bíblico (aula 1)"}, {"v": "9V_zAkkjbbE", "t": "Como o cânon bíblico foi formado? (Tiago Abdalla)"}, {"v": "r_a6TBam92Q", "t": "Os deuterocanônicos, com Lee Martin McDonald (em inglês)"}];
+R.aula.t1a2.assista=[{"v": "rf2nzkm7vrc", "t": "BibleProject em português: panoramas dos livros da Bíblia"}, {"v": "6ayx1LrvoLw", "t": "Panorama do Antigo Testamento, de Gênesis a Ester"}];
+R.aula.t1a3.assista=[{"v": "YNwyHelPAg4", "t": "Introdução ao Novo Testamento"}, {"v": "yEH_9ko5TkI", "t": "Como os Evangelhos foram escritos?"}, {"v": "s0RqHJSsPyw", "t": "Os Evangelhos sinóticos"}];
+R.aula.t1a4.assista=[{"v": "4xAXVDUF5qM", "t": "Geografia bíblica: o Crescente Fértil e Canaã"}, {"v": "nAaiL_Ei6lc", "t": "A Bíblia e a história de Israel: texto e arqueologia"}];
+R.aula.t1a5.assista=[{"v": "mh1aQSyc7Ik", "t": "Fariseus, saduceus, essênios e zelotes (Paolo Freitas)"}, {"v": "7evBXw-ycjI", "t": "Quem eram os fariseus, saduceus, zelotes e essênios"}];
+R.aula.t1a6.assista=[{"v": "neZu0RMd1FQ", "t": "O mundo em que Jesus viveu"}, {"v": "r-kCsWeRn4U", "t": "Os imperadores romanos e os cristãos, séculos I a III"}];
 </script>
 <script>applyTheme();Object.values(R.mod).forEach(m=>{const l=Object.values(R.mod).filter(x=>x.trilha===m.trilha);m.num=l.indexOf(m)+1;});go();</script>
 <script>(function(){function a(){if(!document.getElementById("hub-voltar"))document.body.insertAdjacentHTML("beforeend","<a href=\"../\" id=\"hub-voltar\" style=\"position:fixed;left:12px;bottom:12px;z-index:2147483647;background:#1b2a4a;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:20px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.85\">\u2190 Cursos</a>")}addEventListener("load",a);setTimeout(a,1500)})()</script></body>
