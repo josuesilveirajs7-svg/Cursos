@@ -372,6 +372,7 @@ window.CURSO = {
   trilhas: [], aulas: {}, modulos: {}, glossario: [], eventos: [], prompts: [], arvore: null, sobre: '',
   aula(id, d){ this.aulas[id] = d; },
   modulo(id, d){ this.modulos[id] = d; },
+  video(id, v){ const a = this.aulas[id]; if (a) a.videos = v; },
   complemento(id, d){ const a = this.aulas[id]; if (!a) return; if (d.quiz) a.quiz = d.quiz; if (d.criterio && a.exercicio) a.exercicio.criterio = d.criterio; }
 };
 </script>
@@ -9453,6 +9454,18 @@ CURSO.prompts.push(
 );
 </script>
 
+<script id="videos-t1-n1">
+CURSO.video("t1-n1-m1-a1", [["ovuqfpCF63E", "A divisão política e geográfica da Palestina nos séculos I a.C. e I d.C.", "videoaula de organização política e geográfica"], ["LMwK51v98Hc", "O impacto do domínio romano em Israel no tempo de Jesus", "Magno Paganelli, PleniCast"]]);
+CURSO.video("t1-n1-m1-a2", [["mh1aQSyc7Ik", "Fariseus, saduceus, essênios e zelotes: o judaísmo nos dias de Jesus", "curso de Paolo Freitas"], ["NoUXouzrXVg", "As seitas do judaísmo", "aula de História e Cultura Judaica com rabino"]]);
+CURSO.video("t1-n1-m1-a3", [["nn3B8BWoBFs", "Quanto custaria sobreviver na época de Jesus?", "custo de vida na Galileia do século I"], ["b3_Ew37P_-M", "A Palestina do século I: geografia e domínio romano", "Prof. Jonathan Matthies"]]);
+CURSO.video("t1-n1-m2-a1", [["BOPyiOsE2uY", "Ministério de Jesus (aula 1)", "leitura bíblica e devocional"], ["NU0mu9KdPVE", "O ministério de Jesus na Galileia", "aula da série A vida de Jesus"]]);
+CURSO.video("t1-n1-m2-a2", [["n9PZjpOtdx4", "Jesus histórico, com André Chevitarese", "historiador da UFRJ; abordagem acadêmica"], ["fqSdR7Atmd0", "As evidências históricas de Jesus", "sobre as fontes"]]);
+CURSO.video("t1-n1-m2-a3", [["fRXipgCtQ74", "O Reino de Deus através das parábolas", "Dr. Claiton Kunz; abordagem teológica"], ["AF5VNDmtzqc", "Os milagres de Jesus como manifestação do Reino", "pregação católica"]]);
+CURSO.video("t1-n1-m3-a1", [["uVu0Uvt81wk", "Por que Jesus Cristo foi crucificado?", "contexto político da Judeia"], ["5C5iGviJZqw", "Jesus realmente foi julgado e sepultado?", "o que é histórico e o que é mito"]]);
+CURSO.video("t1-n1-m3-a2", [["uLGPaLaTtXk", "O que a história realmente consegue provar sobre a ressurreição?", "limites do método histórico"], ["q4pc0SYZRMA", "As evidências históricas da ressurreição", "William L. Craig; defesa apologética (uma das posições)"]]);
+CURSO.video("t1-n1-m3-a3", [["CjaJ2wWPFpw", "Atos: como a Igreja começou e se espalhou", "visão geral do livro de Atos"], ["L7XXTOc-tCY", "Pentecostes: estudo de Atos 2,1-11", "formação católica para catequistas"]]);
+</script>
+
 <script id="motor">
 {
 const C = window.CURSO;
@@ -9660,8 +9673,8 @@ function vModulo(id) {
   <h2>Aulas</h2>
   <ol>${m.lista.map(a => `<li><a href="#aula-${a.id}">${esc(a.t)}</a> ${status(a)}</li>`).join('')}</ol>
   ${ap ? `<section class="further"><h2>Para aprofundar</h2>
-    <h3>Vídeos (buscas no YouTube)</h3><ul>${ap.videos.map(v => `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}">${esc(v.t)}</a> <span class="muted sm">— busca: "${esc(v.q)}"</span></li>`).join('')}</ul>
-    <p class="muted sm">Os links abrem buscas, não vídeos específicos. Prefira canais de universidades, museus e pesquisadores identificados, e verifique a data de publicação.</p>
+    ${m.lista.every(a => C.aulas[a.id] && C.aulas[a.id].videos) ? '<p class="muted sm">Os vídeos estão dentro de cada aula deste módulo.</p>' : `<h3>Vídeos (buscas no YouTube)</h3><ul>${ap.videos.map(v => `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}">${esc(v.t)}</a> <span class="muted sm">— busca: "${esc(v.q)}"</span></li>`).join('')}</ul>
+    <p class="muted sm">Os links abrem buscas, não vídeos específicos. Prefira canais de universidades, museus e pesquisadores identificados, e verifique a data de publicação.</p>`}
     <h3>Leituras gratuitas</h3><ul>${ap.leituras.map(l => `<li><a href="${esc(l.u)}">${esc(l.t)}</a>${l.n ? ` <span class="muted sm">— ${esc(l.n)}</span>` : ''}</li>`).join('')}</ul>
     <h3>Livros</h3><ul>${ap.livros.map(b => `<li><b>${esc(b.a)}</b>, <i>${esc(b.t)}</i>${b.n ? ` <span class="muted sm">— ${esc(b.n)}</span>` : ''}</li>`).join('')}</ul>
   </section>` : ''}
@@ -9685,8 +9698,9 @@ function vAula(id) {
   <h1>${esc(a.t)}</h1>
   <p class="rev">Informações revisadas em ${fmt(d.revisado)}</p>
   <div class="obj"><h2>Objetivo</h2><p>${d.objetivo}</p></div>
-  <nav class="stoc" aria-label="Seções da aula">${d.secoes.map((s, k) => `<button type="button" data-go="s${k}">${esc(s.t)}</button>`).join('')}${d.quiz ? '<button type="button" data-go="quiz">Quiz</button>' : ''}${d.exercicio ? '<button type="button" data-go="exerc">Exercício</button>' : ''}</nav>
+  <nav class="stoc" aria-label="Seções da aula">${d.secoes.map((s, k) => `<button type="button" data-go="s${k}">${esc(s.t)}</button>`).join('')}${d.videos ? '<button type="button" data-go="videos">Vídeos</button>' : ''}${d.quiz ? '<button type="button" data-go="quiz">Quiz</button>' : ''}${d.exercicio ? '<button type="button" data-go="exerc">Exercício</button>' : ''}</nav>
   ${d.secoes.map((s, k) => `<section id="s${k}"><h2>${esc(s.t)}</h2>${s.h}</section>`).join('')}
+  ${d.videos ? `<section id="videos"><h2>Vídeos desta aula</h2><ul>${d.videos.map(v => `<li><a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">▶ ${esc(v[1])}</a> <span class="muted sm">— ${esc(v[2])}</span></li>`).join('')}</ul></section>` : ''}
   ${d.quiz ? `<section id="quiz" class="quiz"><h2>Quiz</h2><p class="muted">Escolha uma alternativa em cada questão. Depois de responder, a explicação aparece para todas as opções.</p>
     ${d.quiz.map((q, k) => `<div class="q" data-c="${q.c}"><p class="qp">${k + 1}. ${q.p}</p>${q.o.map((o, j) => `<div class="opt"><button type="button" class="op" data-j="${j}">${String.fromCharCode(65 + j)}) ${o}</button><p class="ex" hidden><b>${j === q.c ? 'Correta.' : 'Incorreta.'}</b> ${q.e[j]}</p></div>`).join('')}</div>`).join('')}
     <p class="score" aria-live="polite"></p><button type="button" class="btn ghost" data-reset>Refazer o quiz</button>
